@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Loja Trevo Team · estilo console</title>
+  <link rel="icon" type="image/png" href="../img/logo-trevo-icone.png">
+  <link rel="stylesheet" href="eshop.css">
+</head>
+<body>
+
+  <!--
+    LOJA NO ESTILO DA ESHOP (endereço alternativo: /eshop/)
+    =======================================================
+    Mesma loja da página principal, mas com o visual de uma loja de
+    console (fundo claro, menu na lateral, destaque laranja).
+    Não tem link na página principal: só abre quem tiver o endereço.
+
+    É um conceito: não usa logo nem nome da loja oficial.
+    Os dados vêm de ../js/jogos.js (os mesmos da página principal).
+
+      ┌──────────┬───────────────────────────────────────────┐
+      │ (logo)   │ Destaques                          21:30  │
+      │ Destaques│ ┌───────────── banner do jogo ───────────┐ │
+      │ Desejos  │ └────────────────────────────────────────┘ │
+      │ Pesquisar│ [jogo] [jogo] [jogo]                       │
+      ├──────────┴───────────────────────────────────────────┤
+      │ (A) OK   (B) Voltar                                   │
+      └───────────────────────────────────────────────────────┘
+  -->
+
+  <div class="tela" id="tela">
+
+    <!-- ========== MENU LATERAL ========== -->
+    <nav class="menu" aria-label="Menu da loja">
+      <div class="conta">
+        <img class="conta-foto" src="../img/logo-trevo-icone.png" alt="">
+        <span class="conta-nome">Trevo Team</span>
+      </div>
+      <ul class="menu-lista">
+        <li><a class="menu-item is-ativo" href="#" data-secao="destaques" data-nav>Destaques</a></li>
+        <li><a class="menu-item" href="#" data-secao="desejos" data-nav>Lista de desejos <span class="menu-conta" id="conta-desejos"></span></a></li>
+        <li><a class="menu-item" href="#" data-secao="pesquisar" data-nav>Pesquisar</a></li>
+      </ul>
+      <img class="menu-logo" src="../img/logo-trevo-claro.png" alt="Trevo Team">
+    </nav>
+
+    <!-- ========== CONTEÚDO ========== -->
+    <div class="conteudo">
+      <header class="barra">
+        <h1 class="barra-titulo" id="titulo-secao">Destaques</h1>
+        <span class="barra-hora" id="hora">--:--</span>
+      </header>
+
+      <main class="painel" id="painel"></main>
+    </div>
+
+    <!-- ========== DETALHE DE UM JOGO (#slug) ========== -->
+    <div class="detalhe" id="detalhe" role="dialog" aria-modal="true" aria-label="Detalhes do jogo" hidden></div>
+
+    <!-- ========== DICAS DE BOTÃO ========== -->
+    <footer class="rodape">
+      <span class="rodape-nota">Conceito no estilo de loja de console · não é a loja oficial · jogos fictícios</span>
+      <span class="rodape-dica"><b class="botao-redondo">A</b> OK</span>
+      <span class="rodape-dica"><b class="botao-redondo">B</b> Voltar</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="sem-js">Para ver a loja, ative o JavaScript do navegador.</p>
+  </noscript>
+
+  <!-- Esta página fica numa subpasta: as imagens do repositório ficam em "../" -->
+  <script>var TREVO_RAIZ = '../';</script>
+  <script src="../js/jogos.js"></script>
+  <script src="eshop.js"></script>
+</body>
+</html>

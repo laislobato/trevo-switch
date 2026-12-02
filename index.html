@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prévia da loja da Trevo Team para o navegador do Nintendo Switch, com os jogos Pequeno Guardião, Never Lost Bunny e The Treasure in the Deep.">
+  <title>Loja Trevo Team</title>
+  <link rel="icon" type="image/png" href="img/logo-trevo.png">
+  <link rel="stylesheet" href="css/loja.css">
+</head>
+<body>
+
+  <!--
+    LOJA DA TREVO TEAM (prévia para o navegador do Switch)
+    ======================================================
+    Tudo é montado pelo js/loja.js a partir dos dados de js/jogos.js.
+
+      [logo]  Loja                                   Prévia  21:30
+      ┌──────────────────────────────────────────────────────────┐
+      │  estúdio                                     arte do jogo │
+      │  NOME DO JOGO                                             │
+      │  etiquetas · descrição · botões                           │
+      └──────────────────────────────────────────────────────────┘
+      JOGOS DA TREVO TEAM
+      [card] [card] [card] [ver todos]
+      ← → Escolher   Enter Abrir   Esc Voltar
+  -->
+
+  <div class="loja" id="loja">
+
+    <!-- ========== TOPO ========== -->
+    <header class="topo">
+      <img class="topo-logo" src="img/logo-trevo.png" alt="Trevo Team">
+      <span class="topo-titulo">Loja</span>
+      <div class="topo-dir">
+        <span class="topo-aviso">Prévia</span>
+        <span class="topo-hora" id="hora" aria-label="Hora">--:--</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- ========== DESTAQUE (jogo escolhido na prateleira) ========== -->
+      <section class="destaque" id="destaque" aria-live="polite"></section>
+
+      <!-- ========== PRATELEIRA ========== -->
+      <section class="prateleira" aria-labelledby="prateleira-titulo">
+        <h2 class="prateleira-titulo" id="prateleira-titulo">Jogos da Trevo Team</h2>
+        <ul class="prateleira-lista" id="prateleira"></ul>
+      </section>
+    </main>
+
+    <!-- ========== DICAS DE CONTROLE ========== -->
+    <footer class="dicas">
+      <span class="dica"><b class="tecla">&larr; &rarr;</b> Escolher</span>
+      <span class="dica"><b class="tecla">Enter</b> Abrir</span>
+      <span class="dica"><b class="tecla">Esc</b> Voltar</span>
+      <span class="dicas-nota">Prévia de TCC · jogos e estúdios fictícios</span>
+    </footer>
+  </div>
+
+  <!-- ========== DETALHE DE UM JOGO (abre por cima da loja) ========== -->
+  <div class="detalhe" id="detalhe" role="dialog" aria-modal="true" aria-label="Detalhes do jogo" hidden></div>
+
+  <noscript>
+    <p class="sem-js">Para ver a loja, ative o JavaScript do navegador.</p>
+  </noscript>
+
+  <script src="js/jogos.js"></script>
+  <script src="js/loja.js"></script>
+</body>
+</html>
